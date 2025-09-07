@@ -74,7 +74,7 @@ class AiMediatorService {
       return `${speaker}: ${msg.content}`;
     }).join('\n');
 
-    const identifiedNeeds = sessionDetail.identifiedNeeds.map(need => {
+    const needsContext = sessionDetail.identifiedNeeds.map(need => {
       const participant = need.participant?.name || 'Unknown';
       return `${participant} needs: ${need.need} (${need.description})`;
     }).join('\n');
@@ -99,7 +99,7 @@ Current conversation:
 ${conversationHistory}
 
 Previously identified needs:
-${identifiedNeeds}
+${needsContext}
 
 The latest message is from ${participant?.name || 'Unknown'}: "${latestMessage.content}"
 
@@ -126,12 +126,12 @@ Respond with guidance, questions, or insights that move the conversation toward 
     }
 
     // Check for newly identified needs
-    const identifiedNeeds = await this.extractNeeds(sessionDetail, latestMessage);
+    const newNeeds = await this.extractNeeds(sessionDetail, latestMessage);
 
     return {
       message: aiMessage,
       type: responseType,
-      identifiedNeeds: identifiedNeeds.length > 0 ? identifiedNeeds : undefined,
+      identifiedNeeds: newNeeds.length > 0 ? newNeeds : undefined,
     };
   }
 

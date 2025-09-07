@@ -1,8 +1,8 @@
-# Replit Project Guide
+# AI Mediation Platform
 
 ## Overview
 
-This project appears to be a web application built with modern technologies. The system is designed to provide [describe main functionality here based on actual repository contents]. The architecture follows standard web development patterns with a clear separation between frontend and backend components.
+This project is an AI-powered conflict mediation platform that helps couples, families, and individuals resolve disagreements using non-violent communication principles. The system provides a collaborative environment where an AI mediator facilitates conversations, identifies underlying needs, and guides participants toward mutual understanding.
 
 ## User Preferences
 
@@ -11,40 +11,70 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend Architecture
-- **Framework**: [Framework used - e.g., React, Vue, Svelte]
-- **Styling**: [CSS framework or approach used]
-- **State Management**: [State management solution if applicable]
-- **Build System**: [Build tool configuration]
+- **Framework**: React 19 with TypeScript
+- **Styling**: Tailwind CSS with custom design system
+- **State Management**: TanStack Query for server state
+- **Build System**: Vite for fast development and building
+- **Routing**: Wouter for lightweight client-side routing
 
 ### Backend Architecture
-- **Runtime/Framework**: [Backend technology - e.g., Node.js with Express, Python with FastAPI]
-- **API Design**: [RESTful APIs, GraphQL, or other patterns]
-- **Authentication**: [Authentication mechanism used]
-- **Middleware**: [Key middleware components]
+- **Runtime/Framework**: Node.js with Express
+- **API Design**: RESTful APIs with Zod validation
+- **Authentication**: Session-based (participants join by name)
+- **Middleware**: JSON parsing, audio data handling (50MB limit)
+- **AI Integration**: OpenAI GPT-4 for mediation and Whisper for transcription
 
 ### Data Storage
-- **Database**: [Database technology used or prepared for]
-- **ORM/Query Builder**: [Data access layer technology]
-- **Schema Management**: [How database schema is managed]
-- **Data Modeling**: [Key data structures and relationships]
+- **Database**: In-memory storage (MemStorage class)
+- **ORM/Query Builder**: Drizzle ORM with schema definitions
+- **Schema Management**: TypeScript schema with Zod validation
+- **Data Modeling**: Sessions, Participants, Messages, and Identified Needs
 
 ### Development Environment
-- **Package Management**: [Package manager used]
-- **Environment Configuration**: [How environment variables are managed]
-- **Development Scripts**: [Key development commands and workflows]
+- **Package Management**: npm
+- **Environment Configuration**: Replit Secrets for API keys
+- **Development Scripts**: `npx tsx server/index.ts` to start the application
+
+## Core Features
+
+### AI Mediation
+- Non-violent communication principles
+- Identifies underlying needs behind expressed positions
+- Provides gentle redirection when conversations become unproductive
+- Generates session summaries
+
+### Communication Methods
+- Text-based messaging
+- Voice recording with automatic transcription
+- Real-time conversation updates
+
+### Session Management
+- Create mediation sessions with custom titles
+- Join sessions with participant names
+- Track session status (waiting, active, resolved, paused)
+- Identify and acknowledge underlying needs
 
 ## External Dependencies
 
 ### Core Dependencies
-- [List major runtime dependencies and their purposes]
+- React/ReactDOM for UI framework
+- Express for backend server
+- Drizzle ORM for data modeling
+- TanStack Query for data fetching
+- Wouter for routing
+- Zod for validation
 
 ### Development Dependencies
-- [List key development tools and their purposes]
+- TypeScript for type safety
+- Vite for build tooling
+- Tailwind CSS for styling
+- tsx for TypeScript execution
 
 ### Third-Party Services
-- [List external APIs, services, or integrations]
+- OpenAI API for GPT-4 mediation responses
+- OpenAI Whisper API for speech-to-text transcription
 
 ### Database Services
-- The application is configured to work with relational databases
-- May require PostgreSQL setup for production deployment
-- Database migrations and schema management are handled through [ORM/tool name]
+- Currently using in-memory storage for development
+- Schema prepared for PostgreSQL migration if needed
+- All data models include proper relationships and validation

@@ -10,7 +10,7 @@ import {
   SessionWithParticipants,
   MessageWithParticipant,
   SessionDetail
-} from '@shared/schema';
+} from '../shared/schema.js';
 
 export interface IStorage {
   // Session operations

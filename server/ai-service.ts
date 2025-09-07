@@ -1,4 +1,4 @@
-import { SessionDetail, Message, Participant } from '@shared/schema';
+import { SessionDetail, Message, Participant } from '../shared/schema.js';
 
 interface IdentifiedNeed {
   participantId: string | null;

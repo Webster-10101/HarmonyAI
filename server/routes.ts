@@ -1,13 +1,13 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { storage } from './storage';
+import { storage } from './storage.js';
 import { 
   insertSessionSchema, 
   insertParticipantSchema, 
   insertMessageSchema,
   insertIdentifiedNeedSchema 
-} from '@shared/schema';
-import { aiMediatorService } from './ai-service';
+} from '../shared/schema.js';
+import { aiMediatorService } from './ai-service.js';
 
 const router = Router();
 
